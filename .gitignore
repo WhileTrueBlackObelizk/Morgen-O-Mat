@@ -1,0 +1,26 @@
+# === Morgen-O-Mat ===
+
+# Generierte Tages-Briefings (privat, nicht ins Repo)
+briefings/
+Briefings/
+*-briefing.md
+
+# Lokale, personalisierte Quest-Board-Daten / Kopien
+quest-board.local.html
+*.local.html
+
+# Secrets / Tokens (niemals committen!)
+.env
+*.token
+.gh_token
+*token*.txt
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.idea/
+.vscode/
+*.swp
