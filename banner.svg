@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" width="1000" height="260" role="img" aria-label="Morgen-O-Mat">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b0e17"/>
+      <stop offset="0.55" stop-color="#141a2e"/>
+      <stop offset="1" stop-color="#1d2748"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="0.5" stop-color="#b69bff"/>
+      <stop offset="1" stop-color="#46e0a0"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe9a8"/>
+      <stop offset="0.45" stop-color="#ffc14d"/>
+      <stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- sky -->
+  <rect width="1000" height="260" fill="url(#sky)"/>
+
+  <!-- twinkling stars -->
+  <g fill="#cdd8f5">
+    <circle cx="120" cy="48" r="1.6"><animate attributeName="opacity" values="0.15;1;0.15" dur="3.2s" repeatCount="indefinite"/></circle>
+    <circle cx="300" cy="36" r="1.2"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.4s" begin="0.6s" repeatCount="indefinite"/></circle>
+    <circle cx="520" cy="54" r="1.4"><animate attributeName="opacity" values="0.1;0.9;0.1" dur="3.8s" begin="1.1s" repeatCount="indefinite"/></circle>
+    <circle cx="760" cy="40" r="1.2"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.9s" begin="0.3s" repeatCount="indefinite"/></circle>
+    <circle cx="880" cy="62" r="1.6"><animate attributeName="opacity" values="0.15;1;0.15" dur="3.4s" begin="1.6s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- rising sun -->
+  <g>
+    <circle cx="500" cy="210" r="120" fill="url(#sun)" opacity="0.9">
+      <animate attributeName="cy" values="230;205;230" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.65;0.95;0.65" dur="6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="500" cy="206" r="34" fill="#ffd87a" filter="url(#glow)">
+      <animate attributeName="cy" values="214;206;214" dur="6s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- title -->
+  <g font-family="'Trebuchet MS','Segoe UI',sans-serif" text-anchor="middle">
+    <text x="500" y="120" font-size="60" font-weight="800" letter-spacing="4" fill="url(#ink)">
+      MORGEN-O-MAT
+      <animate attributeName="opacity" values="0;1" dur="1.1s" fill="freeze"/>
+    </text>
+    <text x="500" y="156" font-size="17" letter-spacing="3" fill="#8a96b5">
+      DEIN TAG ALS QUESTS
+      <animate attributeName="opacity" values="0;0;0.95" keyTimes="0;0.4;1" dur="1.8s" fill="freeze"/>
+    </text>
+  </g>
+
+  <!-- animated XP bar -->
+  <g transform="translate(350,182)">
+    <rect width="300" height="10" rx="5" fill="#0c1326" stroke="#26304d"/>
+    <rect width="300" height="10" rx="5" fill="url(#ink)">
+      <animate attributeName="width" values="0;300;0" keyTimes="0;0.6;1" dur="5s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <text x="500" y="214" text-anchor="middle" font-family="'Trebuchet MS',sans-serif" font-size="11" letter-spacing="2" fill="#ffd766">
+    LEVEL UP YOUR DAY
+  </text>
+</svg>

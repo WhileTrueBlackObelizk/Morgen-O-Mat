@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quest-Board · Morgen-O-Mat</title>
+<style>
+  :root{
+    --bg:#0b0e17; --bg2:#121829; --panel:#161d31; --panel2:#1c2540;
+    --ink:#e9eefb; --muted:#8a96b5; --line:#26304d;
+    --red:#ff5d6c; --amber:#ffc14d; --blue:#5cc8ff; --green:#46e0a0; --violet:#b69bff;
+    --gold:#ffd766;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #1a2540 0, transparent 60%),
+      radial-gradient(900px 500px at 50% -10%, rgba(90,120,255,.12) 0, transparent 60%),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+    color:var(--ink); min-height:100vh; padding:32px 18px 60px;
+  }
+  .wrap{max-width:920px;margin:0 auto}
+  header{text-align:center;margin-bottom:26px}
+  .title{font-size:clamp(28px,5vw,46px);font-weight:800;letter-spacing:3px;margin:0;text-shadow:0 0 18px rgba(182,155,255,.45)}
+  .title .sw{color:var(--violet)}
+  .subtitle{color:var(--muted);margin:6px 0 0;font-size:14px;letter-spacing:1px}
+  .datebar{display:inline-block;margin-top:14px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);color:var(--ink);font-size:13px;letter-spacing:1px}
+  .xpwrap{margin:22px auto 30px;max-width:640px}
+  .xprow{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);letter-spacing:1px;margin-bottom:6px}
+  .xpbar{height:14px;border-radius:999px;background:#0c1326;border:1px solid var(--line);overflow:hidden}
+  .xpfill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--green),var(--blue));transition:width .5s ease}
+  .lvl{color:var(--gold);font-weight:700}
+  section{margin:0 0 22px}
+  .sechead{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:15px;letter-spacing:2px;text-transform:uppercase}
+  .sechead .dot{width:10px;height:10px;border-radius:50%}
+  .sechead .count{margin-left:auto;font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:none}
+  .d-main{background:var(--red)} .d-side{background:var(--amber)} .d-guild{background:var(--blue)}
+  .d-plan{background:var(--violet)} .d-ext{background:var(--green)} .d-day{background:var(--gold)}
+  .card{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-left-width:4px;border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:transform .08s ease, box-shadow .2s ease, opacity .2s ease}
+  .card:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .card.b-main{border-left-color:var(--red)} .card.b-side{border-left-color:var(--amber)}
+  .card.b-guild{border-left-color:var(--blue)} .card.b-plan{border-left-color:var(--violet)}
+  .card.b-ext{border-left-color:var(--green)}
+  .chk{appearance:none;-webkit-appearance:none;min-width:24px;height:24px;margin-top:1px;border:2px solid var(--muted);border-radius:7px;cursor:pointer;position:relative;background:transparent;transition:.15s}
+  .chk:hover{border-color:var(--green)}
+  .chk:checked{background:var(--green);border-color:var(--green)}
+  .chk:checked::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#06210f;font-weight:900;font-size:15px}
+  .body{flex:1;min-width:0}
+  .qtitle{font-weight:700;font-size:15px;line-height:1.3}
+  .qdesc{color:var(--muted);font-size:13px;margin-top:3px;line-height:1.45}
+  .xp{margin-left:8px;flex-shrink:0;font-size:11px;color:var(--gold);border:1px solid rgba(255,215,102,.35);border-radius:999px;padding:2px 9px;white-space:nowrap;align-self:flex-start;margin-top:2px}
+  .done .qtitle{text-decoration:line-through;color:var(--muted)}
+  .done{opacity:.55}
+  .empty{color:var(--muted);font-style:italic;font-size:13px;padding:6px 2px}
+  .daycard{display:flex;gap:12px;align-items:center;background:rgba(255,215,102,.06);border:1px solid rgba(255,215,102,.25);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+  .daytime{font-weight:800;color:var(--gold);font-size:14px;min-width:54px}
+  .addrow{display:flex;gap:8px;margin-top:6px}
+  .addrow input{flex:1;background:#0c1326;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:10px 12px;font-size:14px;font-family:inherit}
+  .addrow input:focus{outline:none;border-color:var(--violet)}
+  .addrow button{background:var(--violet);color:#1a1430;border:none;border-radius:10px;padding:0 16px;font-weight:800;cursor:pointer;font-size:14px}
+  .addrow button:hover{filter:brightness(1.1)}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px;letter-spacing:1px}
+  .reset{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:5px 12px;font-size:12px;cursor:pointer;margin-top:10px}
+  .reset:hover{color:var(--ink);border-color:var(--muted)}
+  .banner{background:rgba(255,93,108,.12);border:1px solid rgba(255,93,108,.4);color:#ffd0d4;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 class="title">⚔️ QUEST<span class="sw">BOARD</span></h1>
+    <p class="subtitle">MORGEN-O-MAT · DEIN TAG ALS ABENTEUER</p>
+    <div class="datebar" id="datebar">—</div>
+  </header>
+
+  <div id="warn"></div>
+
+  <div class="xpwrap">
+    <div class="xprow"><span id="lvltext" class="lvl">LEVEL 1</span><span id="xptext">0 / 0 XP</span></div>
+    <div class="xpbar"><div class="xpfill" id="xpfill"></div></div>
+  </div>
+
+  <div id="board"></div>
+
+  <footer>
+    <div>Alles bleibt lokal auf deinem Gerät · keine Cloud, kein Tracking</div>
+    <button class="reset" id="reset">Fortschritt für heute zurücksetzen</button>
+  </footer>
+</div>
+
+<script>
+/* ====== TAGES-DATEN (wird vom Morgen-O-Mat täglich neu geschrieben) ====== */
+const DATA = {
+  dateLabel: "Montag, 15.01.2026",
+  dateKey: "2026-01-15",
+  warning: "",
+  schedule: [
+    { time:"10:00", title:"Daily Standup" },
+    { time:"14:00", title:"Sprint Review" }
+  ],
+  quests: [
+    { id:"main-pr42", cat:"main", xp:50, title:"Pull Request #42 reviewen", desc:"Kollege wartet seit gestern auf dein Review." },
+    { id:"main-angebot-x", cat:"main", xp:50, title:"Angebot Kunde X final prüfen", desc:"Rückmeldung bis heute zugesagt." },
+    { id:"side-newsletter", cat:"side", xp:10, title:"Tool-Newsletter überfliegen", desc:"Feature-Update, kann warten." },
+    { id:"side-webinar", cat:"side", xp:10, title:"Webinar-Einladung", desc:"Nächste Woche, später entscheiden." },
+    { id:"guild-deploy", cat:"guild", xp:5, title:"Team-Chat: Deployment-Frage", desc:"Kurz bestätigen." }
+  ]
+};
+/* ======================================================================== */
+
+const CATS = [
+  { key:"day",   label:"Heute",                       dot:"d-day" },
+  { key:"main",  label:"Hauptquests · heute zuerst",  dot:"d-main",  border:"b-main" },
+  { key:"side",  label:"Nebenquests · kann warten",   dot:"d-side",  border:"b-side" },
+  { key:"guild", label:"Gilde · Teams",               dot:"d-guild", border:"b-guild" },
+  { key:"plan",  label:"Planner · selbst eintragen",  dot:"d-plan",  border:"b-plan",  manual:true },
+  { key:"ext",   label:"Externe Kanäle · WhatsApp / Discord", dot:"d-ext", border:"b-ext", manual:true }
+];
+
+const LS = (k)=> `qb:${DATA.dateKey}:${k}`;
+const board = document.getElementById('board');
+document.getElementById('datebar').textContent = "🗓️ " + DATA.dateLabel;
+if(DATA.warning){ document.getElementById('warn').innerHTML = `<div class="banner">⚠️ ${DATA.warning}</div>`; }
+
+function getManual(cat){ try{ return JSON.parse(localStorage.getItem(LS('manual:'+cat))||"[]"); }catch(e){ return []; } }
+function setManual(cat,arr){ localStorage.setItem(LS('manual:'+cat), JSON.stringify(arr)); }
+function isDone(id){ return localStorage.getItem(LS('done:'+id))==="1"; }
+function setDone(id,v){ v? localStorage.setItem(LS('done:'+id),"1") : localStorage.removeItem(LS('done:'+id)); }
+
+function questCard(q){
+  const done = isDone(q.id);
+  const el = document.createElement('label');
+  el.className = `card b-${q.cat==='plan'?'plan':q.cat==='ext'?'ext':q.cat}` + (done?' done':'');
+  el.innerHTML = `
+    <input type="checkbox" class="chk" ${done?'checked':''}>
+    <div class="body"><div class="qtitle"></div><div class="qdesc"></div></div>
+    ${q.xp?`<span class="xp">+${q.xp} XP</span>`:''}`;
+  el.querySelector('.qtitle').textContent = q.title;
+  el.querySelector('.qdesc').textContent = q.desc||'';
+  const chk = el.querySelector('.chk');
+  chk.addEventListener('change',()=>{ setDone(q.id,chk.checked); el.classList.toggle('done',chk.checked); render(); });
+  return el;
+}
+
+function render(){
+  board.innerHTML='';
+  let totalXP=0, gotXP=0, totalQ=0, doneQ=0;
+
+  CATS.forEach(cat=>{
+    let items=[];
+    if(cat.key!=='day'){
+      items = DATA.quests.filter(q=>q.cat===cat.key);
+      if(cat.manual){
+        getManual(cat.key).forEach((t,i)=> items.push({id:`m-${cat.key}-${i}`,cat:cat.key,xp:15,title:t,desc:''}));
+      }
+    }
+
+    const sec=document.createElement('section');
+    const head=document.createElement('div'); head.className='sechead';
+    let cnt = cat.key==='day' ? DATA.schedule.length : items.filter(q=>isDone(q.id)).length+' / '+items.length;
+    head.innerHTML=`<span class="dot ${cat.dot}"></span><span>${cat.label}</span><span class="count">${cnt}</span>`;
+    sec.appendChild(head);
+
+    if(cat.key==='day'){
+      if(DATA.schedule.length===0){ const e=document.createElement('div'); e.className='empty'; e.textContent='— keine Termine —'; sec.appendChild(e); }
+      else DATA.schedule.forEach(s=>{ const d=document.createElement('div'); d.className='daycard';
+        d.innerHTML=`<div class="daytime"></div><div class="body"><div class="qtitle"></div></div>`;
+        d.querySelector('.daytime').textContent=s.time||'•'; d.querySelector('.qtitle').textContent=s.title; sec.appendChild(d); });
+    } else {
+      if(items.length===0){ const e=document.createElement('div'); e.className='empty'; e.textContent= cat.manual? '— noch nichts eingetragen —':'— nichts —'; sec.appendChild(e); }
+      items.forEach(q=>{ totalQ++; totalXP+=(q.xp||0); if(isDone(q.id)){doneQ++; gotXP+=(q.xp||0);} sec.appendChild(questCard(q)); });
+      if(cat.manual){
+        const row=document.createElement('div'); row.className='addrow';
+        row.innerHTML=`<input placeholder="Eigene Quest hinzufügen…"><button>+</button>`;
+        const inp=row.querySelector('input'), btn=row.querySelector('button');
+        const add=()=>{ const v=inp.value.trim(); if(!v)return; const arr=getManual(cat.key); arr.push(v); setManual(cat.key,arr); inp.value=''; render(); };
+        btn.addEventListener('click',add); inp.addEventListener('keydown',e=>{if(e.key==='Enter')add();});
+        sec.appendChild(row);
+      }
+    }
+    board.appendChild(sec);
+  });
+
+  const pct = totalXP? Math.round(gotXP/totalXP*100):0;
+  document.getElementById('xpfill').style.width=pct+'%';
+  document.getElementById('xptext').textContent=`${gotXP} / ${totalXP} XP · ${doneQ}/${totalQ} Quests`;
+  const lvl = 1 + Math.floor(gotXP/50);
+  document.getElementById('lvltext').textContent = pct>=100 && totalQ>0 ? '★ TAG GEMEISTERT' : 'LEVEL '+lvl;
+}
+
+document.getElementById('reset').addEventListener('click',()=>{
+  Object.keys(localStorage).filter(k=>k.startsWith(`qb:${DATA.dateKey}:`)).forEach(k=>localStorage.removeItem(k));
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
